@@ -1,0 +1,125 @@
+/* 🔥 Prevent overflow */
+* {
+    box-sizing: border-box;
+}
+
+/* 🌈 Background */
+body {
+    font-family: Arial;
+    margin: 0;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    min-height: 100vh;
+}
+
+/* 📦 Container */
+.form-container {
+    width: 600px;
+    max-width: 90%;
+    margin: 40px auto;
+    padding: 25px;
+
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* 🔝 Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    color: white;
+    padding: 15px;
+    border-radius: 10px 10px 0 0;
+}
+
+/* Button */
+.download-btn {
+    background: white;
+    color: black;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Inputs */
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Hover */
+input:hover, textarea:hover {
+    border-color: #2575fc;
+    background-color: #f0f8ff;
+}
+
+/* Focus */
+input:focus, textarea:focus {
+    border-color: #6a11cb;
+    box-shadow: 0 0 8px rgba(106, 17, 203, 0.5);
+}
+
+/* ✅ PERFECT ALIGNMENT FIX */
+.option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+/* Fix radio/checkbox size */
+.option input {
+    width: auto;
+    margin: 0;
+}
+
+/* ⭐ Stars */
+.star {
+    font-size: 25px;
+    color: #ccc;
+    cursor: pointer;
+}
+
+.star:hover {
+    color: orange;
+    transform: scale(1.2);
+}
+
+.star.active {
+    color: gold;
+}
+
+/* Submit */
+.submit-btn {
+    margin-top: 20px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    width: 100%;
+    cursor: pointer;
+}
+
+/* Hover button */
+.submit-btn:hover {
+    background: linear-gradient(135deg, #5a0fb0, #1a5edb);
+    transform: scale(1.05);
+}

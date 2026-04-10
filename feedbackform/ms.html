@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Feedback Form</title>
+
+<style>
+
+/* ===== BODY (MATCHED WITH HOME PAGE) ===== */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    margin: 0;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 10px 30px;
+    box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+}
+
+.logo-text {
+    font-size: 22px;
+    font-weight: bold;
+    color: #ff5e78;
+}
+
+.nav-right a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #333;
+}
+
+.nav-right a:hover {
+    color: #ff5e78;
+}
+
+/* ===== FORM CONTAINER ===== */
+.container {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+/* ===== FORM BOX ===== */
+.form-box {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    width: 400px;
+    border-radius: 15px;
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.2);
+}
+
+/* ===== HEADING ===== */
+h2 {
+    text-align: center;
+}
+
+/* ===== INPUTS ===== */
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* Hover effect */
+input:hover, textarea:hover {
+    border-color: #ff758c;
+}
+
+/* ===== RATING ===== */
+.rating {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.rating span {
+    font-size: 25px;
+    cursor: pointer;
+    color: gray;
+}
+
+.rating span:hover,
+.rating span.active {
+    color: gold;
+}
+
+/* ===== BUTTON ===== */
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: linear-gradient(90deg, #ff758c, #ff7eb3);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #ff5e78, #ff6aa3);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div class="navbar">
+    <div class="logo-text">PureBeauty</div>
+
+    <div class="nav-right">
+        <a href="index.html">Home</a>
+    </div>
+</div>
+
+<!-- ===== FORM ===== -->
+<div class="container">
+
+<div class="form-box">
+
+<h2>Feedback Form</h2>
+
+<form action="submit.php" method="POST">
+
+<label>Name</label>
+<input type="text" name="name" required>
+
+<label>Email</label>
+<input type="email" name="email" required>
+
+<label>Your Feedback</label>
+<textarea name="feedback" rows="4" required></textarea>
+
+<label>Rating</label>
+<div class="rating" id="rating">
+    <span onclick="setRating(1)">*</span>
+    <span onclick="setRating(2)">*</span>
+    <span onclick="setRating(3)">*</span>
+    <span onclick="setRating(4)">*</span>
+    <span onclick="setRating(5)">*</span>
+</div>
+
+<input type="hidden" name="rating" id="ratingValue">
+
+<button type="submit">Submit</button>
+
+</form>
+
+</div>
+</div>
+
+<script>
+function setRating(value) {
+    document.getElementById("ratingValue").value = value;
+
+    let stars = document.querySelectorAll("#rating span");
+    stars.forEach((star, index) => {
+        star.classList.toggle("active", index < value);
+    });
+}
+</script>
+
+</body>
+</html>
